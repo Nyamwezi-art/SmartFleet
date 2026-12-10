@@ -1,35 +1,32 @@
 <?php
 session_start();
-require_once "../config/database.php";
-
-$error = "";
+require_once __DIR__ . '/../config/database.php';
+$error = '';
 
 if (isset($_POST['login'])) {
+    $username = trim($_POST['username'] ?? '');
+    $password = (string)($_POST['password'] ?? '');
+    $stmt = $conn->prepare('SELECT user_id, username, password, role FROM users WHERE username = ? LIMIT 1');
+    $stmt->bind_param('s', $username);
+    $stmt->execute();
+    $user = $stmt->get_result()->fetch_assoc();
 
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-
-    $query = mysqli_query($conn,
-        "SELECT * FROM users WHERE username='$username' AND password='$password'"
-    );
-
-    $user = mysqli_fetch_assoc($query);
-
-    if ($user) {
-
+    $stored = (string)($user['password'] ?? '');
+    $verified = $user && (password_verify($password, $stored) || hash_equals($stored, $password));
+    if ($verified) {
+        if (!password_verify($password, $stored)) {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $update = $conn->prepare('UPDATE users SET password = ? WHERE user_id = ?');
+            $update->bind_param('si', $hash, $user['user_id']);
+            $update->execute();
+        }
+        session_regenerate_id(true);
         $_SESSION['user'] = $user['username'];
         $_SESSION['role'] = $user['role'];
-
-        if ($user['role'] == "admin") {
-            header("Location: ../admin/dashboard.php");
-        } else {
-            header("Location: ../dispatcher/dashboard.php");
-        }
+        header('Location: ' . ($user['role'] === 'admin' ? '../admin/dashboard.php' : '../dispatcher/dashboard.php'));
         exit();
-
-    } else {
-        $error = "Invalid username or password";
     }
+    $error = 'Invalid username or password.';
 }
 ?>
 
@@ -103,7 +100,7 @@ button:hover {
 
     <form method="POST">
 
-        <input type="text" name="username" placeholder="Username" required>
+        <input type="text" name="username" placeholder="Email or username" required>
         <input type="password" name="password" placeholder="Password" required>
 
         <button name="login">Login</button>
@@ -118,3 +115,4 @@ button:hover {
 
 </body>
 </html>
+
