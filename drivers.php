@@ -114,6 +114,8 @@ button {
 }
 </style>
 
+
+<link rel="stylesheet" href="assets/css/app-theme.css">
 </head>
 
 <body>
@@ -122,7 +124,7 @@ button {
 <div class="sidebar">
     <h2>🚛 SmartFleet</h2>
 
-    <a href="dashboard.php">Dashboard</a>
+    <a href="index.php">Dashboard</a>
     <a href="vehicles.php">Vehicles</a>
     <a href="drivers.php">Drivers</a>
     <a href="trips.php">Trips</a>
@@ -184,3 +186,4 @@ button {
 
 </body>
 </html>
+

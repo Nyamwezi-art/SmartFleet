@@ -67,6 +67,8 @@ th{
 .completed{color:#10b981;font-weight:bold;}
 </style>
 
+
+<link rel="stylesheet" href="assets/css/app-theme.css">
 </head>
 
 <body>

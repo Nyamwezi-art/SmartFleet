@@ -13,6 +13,8 @@ GROUP BY destination
 <head>
 <title>Fuel Analytics</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="assets/css/app-theme.css">
 </head>
 
 <body>

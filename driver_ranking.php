@@ -31,6 +31,8 @@ th,td{border:1px solid #ddd;padding:10px;text-align:center;}
 th{background:#111827;color:white;}
 .badge{padding:5px 10px;border-radius:5px;color:white;}
 </style>
+
+<link rel="stylesheet" href="assets/css/app-theme.css">
 </head>
 
 <body>

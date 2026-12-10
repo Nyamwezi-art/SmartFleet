@@ -19,6 +19,8 @@ body{font-family:Arial;padding:30px;}
 h2{text-align:center;}
 .row{margin:10px 0;}
 </style>
+
+<link rel="stylesheet" href="assets/css/app-theme.css">
 </head>
 
 <body onload="window.print()">

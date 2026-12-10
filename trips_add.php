@@ -36,6 +36,8 @@ input{width:100%;padding:10px;margin:8px 0;}
 button{padding:10px;background:#2563eb;color:white;border:none;width:100%;border-radius:5px;}
 a{display:inline-block;margin-bottom:10px;text-decoration:none;color:#2563eb;}
 </style>
+
+<link rel="stylesheet" href="assets/css/app-theme.css">
 </head>
 
 <body>
