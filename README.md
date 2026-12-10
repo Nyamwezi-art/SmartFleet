@@ -11,8 +11,8 @@ A fleet and transport management application for vehicle, driver, trip, fuel, an
 ## Local setup
 
 1. Place the project folder in your local PHP server's web root.
-2. Create a MySQL database for the application.
-3. Update the connection settings in `config/database.php` for your local database.
+2. Create the `smartfleet02` database and import `database/schema.sql` into a fresh database.
+3. Confirm `config/database.php` matches your local MySQL settings (the included controls use port 3308 on XAMPP).
 4. Open the project through your local web server.
 
 Local test scripts and editor-specific settings are excluded from this repository copy.
